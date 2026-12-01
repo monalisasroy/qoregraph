@@ -29,7 +29,7 @@ cycler==0.12.1
 dimod==0.12.22
 dwave-samplers==1.8.0
 fonttools==4.62.1
-iniconfig==2.3.0
+iniconfig==2.3.1
 jij-cimod==1.7.5
 kiwisolver==1.5.0
 matplotlib==3.10.8
