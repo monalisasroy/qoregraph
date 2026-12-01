@@ -394,9 +394,8 @@ def run_qaoa_sampled_aer(circuit, params, angles, shots: int, aer_method: str = 
     dense state is ever materialised, the same reason
     quantum/dcqo.py's own run_dcqo_sampled_aer exists).
 
-    seed, when given, fixes Aer's own seed_simulator option; a real
-    regression found in quantum/dcqo.py's own equivalent function this
-    session (2 identical calls returning different sampled counts,
+    seed, when given, fixes Aer's own seed_simulator option; without it,
+    (2 identical calls returning different sampled counts,
     since measurement draws from a probability distribution
     and nothing fixed the draw without it) is why this parameter exists
     from this function's own first version rather than added after the

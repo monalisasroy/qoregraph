@@ -130,8 +130,7 @@ def test_family_committed_is_refused_with_the_reason_stated():
 def test_family_unknown_name_is_refused_cleanly():
     """A real gap caught while building this flag: family_spec's own
     ValueError propagated as a raw traceback, not the clean SystemExit
-    every other error path here gives; fixed, checked directly rather
-    than assumed fixed from reading the diff."""
+    every other error path here gives; checked directly."""
     result = _run(["solve-direct", "--family", "not-a-real-family", "--n", "12"])
     assert result.returncode != 0
     assert "Traceback" not in result.stderr

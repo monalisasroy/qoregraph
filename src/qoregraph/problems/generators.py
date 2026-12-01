@@ -5,8 +5,7 @@ Two ensembles are implemented in this version: Erdos-Renyi G(n, p), the
 null model with no planted structure, and the random d-regular graph
 under the configuration model, the fixed-degree ensemble Dupont's
 preconditioning work and the depth-one greedy-equivalence result both use
-as their test family. Every other ensemble named in the design
-documents, the stochastic block model and the LFR benchmark for planted
+as their test family. Every other ensemble, the stochastic block model and the LFR benchmark for planted
 communities, the hierarchical and fractal self-similar families, the
 planted-clique ensemble, and the unit-disk family, belongs to the
 finite-size-scaling and community-structure study left as later

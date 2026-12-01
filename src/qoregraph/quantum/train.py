@@ -200,8 +200,8 @@ def train_angles_multistart(
     only its own arguments and writes nothing another trial reads).
     Measured before choosing the default: parallel measured slower than
     sequential here (0.86x, matching docs/notes.md's own already-
-    documented --jobs N finding, os.cpu_count() confirmed 1 on this
-    build), so parallel defaults to False; on a real multi-core
+    documented --jobs N finding, os.cpu_count() was 1 on the measuring
+    machine), so parallel defaults to False; on a real multi-core
     machine the same code path is expected to help, close to
     proportionally, for the identical structural reason --jobs N does,
     an expectation this environment cannot itself demonstrate.

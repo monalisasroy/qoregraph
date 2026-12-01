@@ -98,18 +98,28 @@ from qoregraph.quantum.qaoa import build_qaoa_circuit
 from qoregraph.quantum.train import exact_cvar_aer
 
 
-def test_aer_matches_the_numpy_route_reproduced_exactly():
-    """A specific instance's own numpy and Aer trained CVaR pinned, so
-    the production code cannot silently drift from the values this
-    test itself computed and checked, not values copied from a
-    scratch derivation script that used a different weighting
-    convention than this file's own _model (a real mismatch caught
-    while writing this test)."""
+def test_layerwise_routes_respect_their_bounds_on_any_machine():
+    """The optimiser's path, and so the trained value, depends on the
+    linear-algebra build of the machine (4.616 on one machine, 4.629
+    and 6.522 on GitHub runners for the numpy route), so this checks
+    what holds everywhere: on both routes the ladder never falls, the
+    reported CVaR is the ladder's last rung, and no rung exceeds the
+    best value of the QUBO, found by exhaustive enumeration."""
+    from itertools import combinations
+    from qoregraph.quantum.layerwise import train_angles_layerwise_aer
+
     model, qubo = _model(n=7, density=0.5, seed=1, weighted=True)
-    numpy_result = train_angles_layerwise(model, qubo, p=3, max_evaluations_per_layer=60)
-    aer_result = train_angles_layerwise_aer(model, qubo, p=3, max_evaluations_per_layer=60)
-    assert numpy_result.cvar == pytest.approx(4.616100883376342, abs=1e-9)
-    assert aer_result.cvar == pytest.approx(6.774698897876375, abs=1e-9)
+    vertices = list(qubo.vertices)
+    best = max(qubo.evaluate(set(c)) for k in range(len(vertices) + 1) for c in combinations(vertices, k))
+    for result in (
+        train_angles_layerwise(model, qubo, p=3, max_evaluations_per_layer=60),
+        train_angles_layerwise_aer(model, qubo, p=3, max_evaluations_per_layer=60),
+    ):
+        ladder = result.cvar_by_depth
+        assert len(ladder) == 3
+        assert all(later >= earlier - 1e-9 for earlier, later in zip(ladder, ladder[1:]))
+        assert result.cvar == ladder[-1]
+        assert result.cvar <= best + 1e-9
 
 
 @pytest.mark.parametrize("seed", range(4))

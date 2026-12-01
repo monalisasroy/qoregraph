@@ -8,11 +8,10 @@ reuses cost_unitary_diagonal, mixer_gate, and apply_single_qubit_gate
 unmodified, exactly as B2 instructs: "assembled in the study helper
 from the package's own layer functions rather than editing them."
 
-Scope, stated plainly. Only the standard transverse-field mixer is
-implemented here, the one the plan's own text calls "what most
-implementations use." The warm-start-specific mixer (the one that
-makes the warm start an exact fixed point at zero angle) is not built
-in this pass; the plan's item B2 lists both, and using the standard
+Scope. Only the standard transverse-field mixer is implemented here,
+the one most implementations use. The warm-start-specific mixer (the one that
+makes the warm start an exact fixed point at zero angle) is not
+implemented; using the standard
 mixer with a warm-started initial state is itself a documented WS-QAOA
 variant, not an incomplete stand-in for it.
 
@@ -319,8 +318,7 @@ def train_warm_angles_aer(model: IsingModel, qubo, p: int, c: dict, alpha: float
     angles = 0 makes the Aer circuit's own cost and mixer layers the
     identity too, so it reproduces build_warm_qaoa_circuit's own state
     preparation layer exactly, checked directly in
-    tests/test_warm_start_qaoa.py rather than assumed to carry over
-    from the numpy proof.
+    tests/test_warm_start_qaoa.py, separately from the numpy proof.
     """
     del seed  # accepted for interface consistency; the start is deterministic, see train_warm_angles's own docstring
     circuit, params = build_warm_qaoa_circuit(model, p, c)

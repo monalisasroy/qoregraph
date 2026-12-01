@@ -233,7 +233,7 @@ def test_adapt_qaoa_still_works_exactly_at_the_cap():
 def test_adapt_qaoa_n_zero_is_still_unaffected_by_the_guard():
     """The n = 0 special case returns before the guard is reached; a
     real ordering question this fix had to get right, checked
-    directly rather than assumed from the code reading correctly."""
+    directly."""
     graph = nx.Graph()
     model = qubo_to_ising(penalty_qubo(graph))
     result = adapt_qaoa(model, max_rounds=1)

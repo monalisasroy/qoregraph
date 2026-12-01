@@ -46,8 +46,7 @@ training_budget_sensitivity
 
 selector_head_to_head
     FAIRNESS.md's "Selector | swept | weight-dense, weight-biased,
-    edge-sparse, louvain-community | selection question", and this
-    session's own measurement that edge-sparse led on two structurally
+    edge-sparse, louvain-community | selection question", and a measurement in which edge-sparse led on two structurally
     different families (CATS and Mosetti). All 4: weight-dense,
     weight-biased, edge-sparse, and now community (qoregraph.
     preconditioning.subgraphs.divide_by_community), wired for the

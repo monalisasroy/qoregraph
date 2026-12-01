@@ -235,8 +235,9 @@ def test_every_coverage_backend_stays_feasible_and_never_beats_the_optimum(solve
     test_heuristic_backends_never_beat_the_exact_optimum checks
     generically for every engine including this one). Not "reaches the
     optimum": at default hyperparameters several circuit backends do
-    not, on this specific dense QUBO, measured directly below rather
-    than assumed to be a solver-choice detail."""
+    not, on this specific dense QUBO, measured directly below."""
+    if solver == "qaoa-mps":
+        pytest.importorskip("tenpy")
     graph = _weighted_graph(n=8, p=0.5, seed=1)
     budget = 3
     exact_value = exact_max_coverage(graph, budget).value

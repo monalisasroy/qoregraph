@@ -10,8 +10,8 @@ with the optional weight token, since no committed
 instance from those families carries one and every 1 already on disk
 stays valid and behaves identically without it.
 
-QOBLIB's own instance format is not implemented here. The design
-documents describe QOBLIB's MIS instances by name and by their source
+QOBLIB's own instance format is not implemented here. QOBLIB
+names its MIS instances and by their source
 (git.zib.de), not by a documented file grammar, and no real file
 was available to check a parser against, so writing one
 now would be guessing at a format rather than reading it; that gap is
@@ -46,8 +46,7 @@ def load_dimacs_graph(path) -> nx.Graph:
         graphs.DEFAULT_WEIGHT (1.0), the behaviour every gph file
         written before this weight support existed already has, so
         every 1 of them stays valid and behaves identically, checked
-        directly against the full committed instance set rather than
-        assumed from the parser's own logic; "e u v w" (4 tokens)
+        directly against the full committed instance set; "e u v w" (4 tokens)
         assigns w as that edge's own weight. A file may mix both forms
         line by line, which no committed instance currently does, but
         which nothing here forbids.

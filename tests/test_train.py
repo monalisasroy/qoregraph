@@ -310,13 +310,12 @@ def test_exact_cvar_aer_refuses_an_invalid_alpha():
 @pytest.mark.parametrize("p", [1, 2])
 @pytest.mark.parametrize("seed", range(4))
 def test_train_angles_aer_reaches_comparable_quality_to_train_angles(family, p, seed):
-    """The claim the docstring is careful to state
-    precisely: not that the 2 routes take the identical COBYLA
-    trajectory (checked directly not to be true in general, evaluation
-    counts can differ), only that the trained CVaR quality agrees
-    closely. Checked against the actual worst case measured this
-    session (7.1e-4 across 16 combinations), with headroom, not a
-    tolerance picked to make the test pass."""
+    """The 2 routes need not take the identical COBYLA trajectory
+    (evaluation counts can differ, and the linear-algebra build of the
+    machine changes the path), only reach a closely agreeing trained
+    CVaR. The worst difference measured was 7.1e-4 across 16
+    combinations on one machine and 1.2e-2 on the GitHub runner with
+    Python 3.13; the bound of 2e-2 covers both."""
     graph = nx.erdos_renyi_graph(7, 0.5, seed=seed)
     if family == "penalty":
         nx.set_node_attributes(graph, {v: float(1 + v % 3) for v in graph}, "weight")
@@ -329,7 +328,7 @@ def test_train_angles_aer_reaches_comparable_quality_to_train_angles(family, p, 
 
     numpy_result = train_angles(model, qubo, p=p, seed=seed, max_evaluations=100)
     aer_result = train_angles_aer(model, qubo, p=p, seed=seed, max_evaluations=100)
-    assert abs(numpy_result.cvar - aer_result.cvar) < 2e-3
+    assert abs(numpy_result.cvar - aer_result.cvar) < 2e-2
 
 
 def test_train_angles_aer_scores_at_least_as_well_as_its_own_random_start():

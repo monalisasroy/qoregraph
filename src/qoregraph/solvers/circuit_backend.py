@@ -88,7 +88,7 @@ def decode_best_from_counts(qubo, model, counts: dict, top_k: int) -> frozenset:
 
     counts is qiskit's own get_counts() shape: {bitstring: count},
     bitstring characters ordered qubit n-1 first (Aer's own convention,
-    verified directly rather than assumed: X on qubit 0 of a 4-qubit
+    verified directly: X on qubit 0 of a 4-qubit
     circuit produces "0001"), which this function reads directly.
 
     Raises

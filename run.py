@@ -512,8 +512,7 @@ def _load_instances(options: dict) -> list[ProblemInstance]:
     already uses, not sweep_support.load_graph's own
     erdos_renyi_mwis_graph (float weights, numpy's own generator); the
     same seed through the 2 routes produces the same graph topology
-    but different weights, checked directly rather than assumed to
-    coincide (n=12, density=0.4, seed=5: 32.0 here, 28.5518 there).
+    but different weights, checked directly (n=12, density=0.4, seed=5: 32.0 here, 28.5518 there).
 
     Raises
     ------

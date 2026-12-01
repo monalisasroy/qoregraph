@@ -248,7 +248,7 @@ SOLVER_SPECS: dict[str, SolverSpec] = {
                  "full_yz's 2-body term is active whenever any quadratic coupling exists, independent "
                  "of the local field, so it is not inert on Max-Cut. quantum/dcqo.py's own docstring "
                  "records that full_yz's operator-norm optimality does not guarantee better tracking "
-                 "on this package's top-of-spectrum convention, measured directly rather than assumed.",
+                 "on this package's top-of-spectrum convention, measured directly.",
         ),
         SolverSpec(
             name="adapt-qaoa",

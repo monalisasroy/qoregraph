@@ -7,8 +7,8 @@ solve_independent_set below; every route that solves a Max-Cut instance
 calls solve_max_cut_side. A backend reachable from 1 path is therefore
 reachable from every path, and a backend excluded from a path is
 excluded here, once, with the reason stated beside the exclusion rather
-than implied by an if-branch somewhere else. The 2 restrictions this
-build carries, and their reasons:
+than implied by an if-branch somewhere else. The 2 restrictions, and their
+reasons:
 
 - pi-gnn needs PyTorch, an optional dependency (pip install -e
  ".[gnn]"), so calling it without torch raises SolverUnavailableError

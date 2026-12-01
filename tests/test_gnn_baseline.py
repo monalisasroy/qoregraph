@@ -109,8 +109,8 @@ def test_different_seeds_can_give_different_results():
 
 
 def test_cuda_requested_without_a_gpu_raises_a_clear_error():
-    """This machine has no GPU (checked elsewhere in this
-    session: no /dev/nvidia*, no nvidia-smi), so torch.cuda.is_available()
+    """This machine has no GPU (no /dev/nvidia*, no
+    nvidia-smi), so torch.cuda.is_available()
     is False here; requesting device='cuda' must raise a clear,
     actionable error rather than an obscure one from deep inside torch."""
     import torch

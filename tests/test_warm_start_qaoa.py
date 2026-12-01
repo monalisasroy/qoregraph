@@ -364,8 +364,7 @@ def test_warm_qaoa_solve_qubo_engine_aer_returns_a_feasible_repaired_solution():
 
 def test_warm_qaoa_solve_qubo_engine_default_is_numpy_and_unchanged():
     """Adding engine= must not change any existing caller's default
-    behaviour; checked directly rather than assumed from the code
-    reading correctly."""
+    behaviour; checked directly."""
     graph = _weighted_graph(seed=0)
     qubo = penalty_qubo(graph)
     default = warm_qaoa_solve_qubo(qubo, p=1, seed=0, max_evaluations=60)

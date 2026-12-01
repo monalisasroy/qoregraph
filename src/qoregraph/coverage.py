@@ -80,8 +80,8 @@ to 2 orders of magnitude larger than the independent-set family's own
 penalty (max_i(w_i) + 1, typically small integers), since it is a
 weighted-degree sum rather than a single weight. DCQO's default
 schedule (quantum/dcqo.py, DCQO_TOTAL_TIME = 2.0) was validated
-against that smaller scale; on an 8-vertex, budget-3 instance this
-session (tests/test_coverage.py's own record), the default schedule
+against that smaller scale; on an 8-vertex, budget-3 instance
+(tests/test_coverage.py's own record), the default schedule
 reached 34.0 against a true optimum of 46.0, and total_time = 8.0
 reached the optimum exactly, not monotonically past that point (20.0
 and 50.0 both measured worse than 8.0 on the same instance). Stated

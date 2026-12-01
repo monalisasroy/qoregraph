@@ -2,8 +2,7 @@
 
 engine="numpy" is every caller's behaviour before this parameter
 existed and must stay exactly that; engine="aer" is the new, explicit
-Qiskit Aer route, checked against it rather than assumed equivalent
-just because quantum/train.py's own train_angles_aer was already
+Qiskit Aer route, checked against it although quantum/train.py's own train_angles_aer was already
 checked against train_angles in isolation.
 """
 

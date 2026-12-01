@@ -174,8 +174,7 @@ def highs_max_coverage(graph: nx.Graph, budget: int) -> frozenset:
     exactly graphs.coverage_value's own objective (coverage.py's
     module docstring derives the equivalence). scipy.optimize.milp
     minimises, so the objective is negated. Verified against brute-
-    force enumeration on 5 random 7-vertex instances before being
-    trusted, exact match on
+    force enumeration on 5 random 7-vertex instances, exact match on
     every one.
 
     Raises
