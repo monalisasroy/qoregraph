@@ -35,7 +35,7 @@ kiwisolver==1.5.0
 matplotlib==3.10.8
 networkx==3.6.1
 numpy==2.4.4
-openjij==0.12.1
+openjij==0.13.0
 packaging==26.0
 pillow==12.1.1
 pluggy==1.6.0
