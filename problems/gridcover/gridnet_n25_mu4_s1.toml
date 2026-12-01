@@ -1,0 +1,7 @@
+# Synthetic meshed network, n=25, mu=4 (cyclomatic number), seed=1.
+# See problems/gridcover/PROVENANCE.md.
+name = "gridnet_n25_mu4_s1"
+problem = "maxcover"
+file = "problems/gridcover/gridnet_n25_mu4_s1.gph"
+budget = 6
+solver = "highs"

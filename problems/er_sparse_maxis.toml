@@ -1,0 +1,9 @@
+# Synthetic validation instance (not a QOBLIB file).
+# Sparse Erdos-Renyi graph: the reduction rules should resolve most of it.
+name = "er_sparse_maxis"
+problem = "maxis"
+generator = "erdos_renyi"
+n = 60
+p = 0.08
+seed = 1
+solver = "highs"

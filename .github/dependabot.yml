@@ -1,0 +1,17 @@
+# Scheduled dependency updates. Dependabot opens a pull request when a
+# dependency in pyproject.toml or an action in the workflows releases a
+# version above the stated bound; each pull request runs the CI matrix
+# before merge. This is the Python-standard mechanism for the scheduled
+# dependency workflow; it runs from the default branch only, and the
+# repository setting "Allow GitHub Actions to create and approve pull
+# requests" must be enabled for the raised bounds to merge unattended.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,7 @@
+# WFLO-MWIS 10x10 square grid (100 candidates), adjacency radius 1.
+# See problems/mosetti/PROVENANCE.md.
+name = "wflo_square_100_w"
+problem = "mwis"
+file = "problems/mosetti/wflo_square_100_w.gph"
+weights = "problems/mosetti/wflo_square_100_w.weights.txt"
+solver = "highs"

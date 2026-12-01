@@ -1,0 +1,7 @@
+# CATS winner determination proper: MWIS under the bid prices.
+# See problems/wdp/PROVENANCE.md.
+name = "cats_paths_l_mwis"
+problem = "mwis"
+file = "problems/wdp/cats_paths_l.gph"
+weights = "problems/wdp/cats_paths_l.weights.txt"
+solver = "highs"

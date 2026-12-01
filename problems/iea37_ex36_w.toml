@@ -1,0 +1,7 @@
+# IEA37 Task 37 ex36 site as WFLO-MWIS, radius 2000 m, 749 candidates.
+# See problems/iea37/PROVENANCE.md.
+name = "iea37_ex36_w"
+problem = "mwis"
+file = "problems/iea37/iea37_ex36_w.gph"
+weights = "problems/iea37/iea37_ex36_w.weights.txt"
+solver = "highs"

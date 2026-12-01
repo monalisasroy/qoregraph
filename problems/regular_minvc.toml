@@ -1,0 +1,9 @@
+# Synthetic validation instance. Random 3-regular graph, the Dupont and
+# overlap-gap ensemble.
+name = "regular_minvc"
+problem = "minvc"
+generator = "random_regular"
+n = 50
+d = 3
+seed = 3
+solver = "highs"

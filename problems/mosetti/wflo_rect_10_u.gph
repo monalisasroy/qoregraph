@@ -1,0 +1,23 @@
+c WFLO-MWIS rectangular grid, 10 vertices, 21 edges
+p edge 10 21
+e 1 2
+e 1 6
+e 1 7
+e 2 3
+e 2 6
+e 2 7
+e 2 8
+e 3 4
+e 3 7
+e 3 8
+e 3 9
+e 4 5
+e 4 8
+e 4 9
+e 4 10
+e 5 9
+e 5 10
+e 6 7
+e 7 8
+e 8 9
+e 9 10

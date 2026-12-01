@@ -1,0 +1,1 @@
+"""Kernelisation and its surroundings: the 6 reduction rules and reconstruction (reduce.py), repair to feasibility (repair.py), the 2 QUBO routes (reformulate.py), and the measured gap between them (reformulation_gap.py)."""

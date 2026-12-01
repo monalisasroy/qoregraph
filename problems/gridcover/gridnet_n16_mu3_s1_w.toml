@@ -1,0 +1,6 @@
+# Synthetic meshed network, weighted, n=16, see problems/gridcover/PROVENANCE.md.
+name = "gridnet_n16_mu3_s1_w"
+problem = "maxcover"
+file = "problems/gridcover/gridnet_n16_mu3_s1_w.gph"
+budget = 5
+solver = "highs"

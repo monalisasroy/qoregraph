@@ -1,0 +1,6 @@
+# Real QOBLIB instance, added to compare directly against Angara et al.
+# (arXiv:2604.25162) Table I: known MIS = 78.
+name = "qoblib_es60fst04"
+problem = "maxis"
+file = "problems/qoblib/es60fst04.gph"
+solver = "highs"

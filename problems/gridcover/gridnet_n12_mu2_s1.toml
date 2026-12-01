@@ -1,0 +1,7 @@
+# Synthetic meshed network, n=12, mu=2 (cyclomatic number), seed=1.
+# See problems/gridcover/PROVENANCE.md.
+name = "gridnet_n12_mu2_s1"
+problem = "maxcover"
+file = "problems/gridcover/gridnet_n12_mu2_s1.gph"
+budget = 4
+solver = "highs"

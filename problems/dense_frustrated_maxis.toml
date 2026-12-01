@@ -1,0 +1,10 @@
+# Synthetic validation instance. Denser than the sparse instances above,
+# so kernelisation should resolve a much smaller fraction of it: the
+# reduction-resistant regime docs/notes.md describes.
+name = "dense_frustrated_maxis"
+problem = "maxis"
+generator = "erdos_renyi"
+n = 35
+p = 0.5
+seed = 8
+solver = "highs"

@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "qoregraph"
+abstract: "A solver for wind-farm layout and related graph optimisation problems, computing the maximum-weight independent set together with minimum vertex cover, maximum clique, Max-Cut and budgeted maximum coverage. Six proved reduction rules remove the sites whose choice is already fixed before any solver runs; the rest goes to classical solvers (exhaustive search, greedy, simulated annealing, tabu search, HiGHS) and emulated quantum circuits (QAOA, warm-started QAOA, layerwise QAOA, ADAPT-QAOA, matrix-product-state QAOA, Pauli correlation encoding) through one dispatcher. Committed instances include the Mosetti wind-farm grid, the IEA Wind Task 37 sites and 15 QOBLIB instances. Python."
+type: software
+version: 0.8.0
+date-released: "2026-11-30"
+license: Apache-2.0
+repository-code: "https://github.com/monalisasroy/qoregraph"
+authors:
+  - family-names: "Singh Roy"
+    given-names: "Monalisa"
+    orcid: "https://orcid.org/0000-0002-3678-763X"
+keywords:
+  - wind farm layout optimisation
+  - warm-start QAOA
+  - graph optimisation
+  - combinatorial optimisation
+  - maximum independent set
+  - minimum vertex cover
+  - maximum clique
+  - Max-Cut
+  - maximum coverage
+  - QUBO
+  - Ising model
+  - kernelisation
+  - fixed-parameter tractability
+  - QAOA
+  - warm-started QAOA
+  - quantum-inspired optimisation
+  - HiGHS
+  - Goemans-Williamson
+  - low-rank factorisation
+  - QOBLIB
+  - protein complex detection
+  - simulated annealing
+  - simulated quantum annealing
+  - tabu search
+  - Metropolis algorithm
+  - Markov chain Monte Carlo
+  - gradient-free optimisation
+  - COBYLA
+  - graph neural networks
+  - automatic differentiation
+  - continuous-time quantum walks
+  - CVaR
+  - circuit resource estimation
+  - parallel computing
+  - PyTorch
+  - Python
+  - Qiskit
+  - Qiskit Aer
+  - tensor networks
+  - matrix product states
+  - layerwise training
+  - ADAPT-QAOA

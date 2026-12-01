@@ -1,0 +1,15 @@
+c synthetic meshed network, n=12, mu=2, seed=1, unweighted
+p edge 12 13
+e 1 8
+e 1 11
+e 1 12
+e 2 3
+e 2 6
+e 4 8
+e 5 11
+e 6 7
+e 6 9
+e 7 11
+e 8 12
+e 9 10
+e 9 12

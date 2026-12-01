@@ -1,0 +1,7 @@
+# WFLO-MWIS rectangular grid ladder rung, 8 x 10 = 80 sites.
+# See problems/mosetti/PROVENANCE.md.
+name = "wflo_rect_80_w"
+problem = "mwis"
+file = "problems/mosetti/wflo_rect_80_w.gph"
+weights = "problems/mosetti/wflo_rect_80_w.weights.txt"
+solver = "highs"

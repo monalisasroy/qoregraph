@@ -1,0 +1,29 @@
+# Runtime output, created by the writers at run time
+results/
+verification_log.txt
+
+# Working material. Both patterns are anchored at the root, so that the
+# public subpackage src/qoregraph/tools/ is not matched.
+/internal/
+/tools/
+
+# Python build and cache artefacts
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+
+# Editor and OS files
+.DS_Store
+
+# Optional DCQO solver modules and their tests
+/src/qoregraph/quantum/dcqo.py
+/src/qoregraph/solvers/dcqo_solver.py
+/tests/test_dcqo.py
+/tests/test_dcqo_sign.py
+
+# Linter cache
+.ruff_cache/

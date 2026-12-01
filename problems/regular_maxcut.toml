@@ -1,0 +1,9 @@
+# Synthetic validation instance. Larger 3-regular Max-Cut, past the exact
+# cap, so this exercises the local-search heuristic (see maxcut.py).
+name = "regular_maxcut"
+problem = "maxcut"
+generator = "random_regular"
+n = 60
+d = 3
+seed = 7
+solver = "highs"

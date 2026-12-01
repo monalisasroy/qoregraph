@@ -1,0 +1,5 @@
+# Real QOBLIB instance: Zachary's karate club. Known MIS = 20.
+name = "qoblib_karate"
+problem = "maxis"
+file = "problems/qoblib/karate.gph"
+solver = "highs"

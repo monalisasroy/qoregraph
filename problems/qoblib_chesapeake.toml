@@ -1,0 +1,5 @@
+# Real QOBLIB instance. Known MIS = 17.
+name = "qoblib_chesapeake"
+problem = "maxis"
+file = "problems/qoblib/chesapeake.gph"
+solver = "highs"

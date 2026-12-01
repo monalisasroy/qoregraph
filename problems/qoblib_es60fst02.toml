@@ -1,0 +1,6 @@
+# Real QOBLIB instance. The second validation anchor:
+# known MIS = 88.
+name = "qoblib_es60fst02"
+problem = "maxis"
+file = "problems/qoblib/es60fst02.gph"
+solver = "highs"

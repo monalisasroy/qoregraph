@@ -1,0 +1,9 @@
+# Synthetic validation instance. Weighted, via weight_seed (see problems.py).
+name = "er_sparse_mwis"
+problem = "mwis"
+generator = "erdos_renyi"
+n = 40
+p = 0.1
+seed = 2
+weight_seed = 11
+solver = "highs"

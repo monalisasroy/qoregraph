@@ -1,0 +1,11 @@
+# Synthetic validation instance, sized deliberately: n_after_reduction=14, well
+# under MAX_STATEVECTOR_N (22), so precondition and patch have a
+# committed instance that runs end to end rather than hitting
+# the exact-simulation cap (see docs/usage.md's Known limits section).
+name = "small_kernel_maxis"
+problem = "maxis"
+generator = "erdos_renyi"
+n = 16
+p = 0.2
+seed = 20
+solver = "highs"

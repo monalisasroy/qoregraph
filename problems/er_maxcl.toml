@@ -1,0 +1,9 @@
+# Synthetic validation instance. Denser graph, so its complement (where
+# MAXCL is solved) is sparse and reduces well.
+name = "er_maxcl"
+problem = "maxcl"
+generator = "erdos_renyi"
+n = 40
+p = 0.85
+seed = 4
+solver = "highs"

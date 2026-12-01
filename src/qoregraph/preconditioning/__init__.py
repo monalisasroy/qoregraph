@@ -1,0 +1,1 @@
+"""The quantum-preconditioning study layer: the correlator-informed warm start (precondition.py), sequential patch improvement (patch.py), and the timed comparison of both against the classical baselines (benchmark.py)."""

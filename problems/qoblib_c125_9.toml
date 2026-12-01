@@ -1,0 +1,9 @@
+# Real QOBLIB instance. Originally a DIMACS second-challenge maximum-
+# clique benchmark; QOBLIB stores it already complemented to a MIS
+# instance (see problems/qoblib/PROVENANCE.md), so it is read here
+# directly as MAXIS on the file as given, not routed through this
+# package's own complement step a second time. Known MIS = 34.
+name = "qoblib_c125_9"
+problem = "maxis"
+file = "problems/qoblib/C125-9.gph"
+solver = "highs"

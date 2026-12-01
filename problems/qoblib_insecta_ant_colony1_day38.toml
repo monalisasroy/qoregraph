@@ -1,0 +1,6 @@
+# Real QOBLIB instance, added to compare directly against Angara et al.
+# (arXiv:2604.25162) Table I: known MIS = 6.
+name = "qoblib_insecta_ant_colony1_day38"
+problem = "maxis"
+file = "problems/qoblib/insecta-ant-colony1-day38.gph"
+solver = "highs"

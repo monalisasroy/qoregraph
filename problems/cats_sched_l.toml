@@ -1,0 +1,5 @@
+# CATS winner-determination conflict graph (sched_l). See problems/wdp/PROVENANCE.md.
+name = "cats_sched_l"
+problem = "maxis"
+file = "problems/wdp/cats_sched_l.gph"
+solver = "highs"

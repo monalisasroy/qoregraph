@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qoregraph"
+version = "0.8.0"
+description = "A solver for wind-farm layout and related graph optimisation problems: proved reduction rules first, then a menu of classical solvers and emulated quantum circuits (QAOA, warm-started QAOA), all checked against the exact optimum"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Monalisa Singh Roy" }]
+keywords = [
+    "wind farm layout optimisation",
+    "maximum weight independent set",
+    "warm-start QAOA",
+    "graph optimisation",
+    "combinatorial optimisation",
+    "maximum independent set",
+    "minimum vertex cover",
+    "maximum clique",
+    "Max-Cut",
+    "QUBO",
+    "Ising model",
+    "kernelisation",
+    "QAOA",
+    "quantum-inspired optimisation",
+    "simulated annealing",
+    "Metropolis algorithm",
+    "gradient-free optimisation",
+    "graph neural networks",
+    "circuit resource estimation",
+    "tensor networks",
+    "matrix product states",
+    "layerwise training",
+    "ADAPT-QAOA",
+    "Pauli correlation encoding",
+    "qubit-efficient encoding",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "networkx>=3.2",
+    "matplotlib>=3.8",
+    "dwave-samplers>=1.4.0",
+    "openjij>=0.9.0",
+    "qiskit>=1.0",
+    "qiskit-aer>=0.14",
+    "jax>=0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+gnn = ["torch>=2.0"]
+tn = ["physics-tenpy>=1.0"]
+
+[project.urls]
+Repository = "https://github.com/monalisasroy/qoregraph"
+Documentation = "https://github.com/monalisasroy/qoregraph/blob/main/docs/usage.md"
+
+[tool.setuptools.package-data]
+qoregraph = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qoregraph*"]

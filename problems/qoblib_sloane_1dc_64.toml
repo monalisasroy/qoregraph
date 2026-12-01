@@ -1,0 +1,6 @@
+# Real QOBLIB instance (see problems/qoblib/PROVENANCE.md). The first
+# validation anchor: known MIS = 10.
+name = "qoblib_sloane_1dc_64"
+problem = "maxis"
+file = "problems/qoblib/sloane_1dc_64.gph"
+solver = "highs"

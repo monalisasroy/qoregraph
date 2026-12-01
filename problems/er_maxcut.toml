@@ -1,0 +1,10 @@
+# Synthetic validation instance. Max-Cut, the GridIQ-lineage problem;
+# small enough for the exact engine, so "baseline --solver highs" here
+# falls back to exact search (see pipeline.py).
+name = "er_maxcut"
+problem = "maxcut"
+generator = "erdos_renyi"
+n = 18
+p = 0.35
+seed = 6
+solver = "highs"

@@ -1,0 +1,6 @@
+# Real QOBLIB instance: the Egger et al. QAOA submission used as the
+# first anchor to reproduce. Known MIS = 13.
+name = "qoblib_aves_sparrow_social"
+problem = "maxis"
+file = "problems/qoblib/aves-sparrow-social.gph"
+solver = "highs"

@@ -1,0 +1,9 @@
+# Synthetic validation instance. Weighted maximum clique.
+name = "er_mwcl"
+problem = "mwcl"
+generator = "erdos_renyi"
+n = 30
+p = 0.8
+seed = 5
+weight_seed = 13
+solver = "highs"

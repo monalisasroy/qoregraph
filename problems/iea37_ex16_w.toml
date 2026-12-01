@@ -1,0 +1,7 @@
+# IEA37 Task 37 ex16 site as WFLO-MWIS, radius 1300 m, 317 candidates.
+# See problems/iea37/PROVENANCE.md.
+name = "iea37_ex16_w"
+problem = "mwis"
+file = "problems/iea37/iea37_ex16_w.gph"
+weights = "problems/iea37/iea37_ex16_w.weights.txt"
+solver = "highs"
