@@ -134,9 +134,8 @@ def test_community_matches_or_beats_greedy_weight():
 def test_divide_and_conquer_forwards_dcqo_backend_engine_and_dcqo_method(monkeypatch):
     """Regression: divide_and_conquer is divide_by_community's own
     fallback for an oversized community, reached through the same
-    dispatcher, but had no dcqo_backend, engine, or dcqo_method
-    parameter at all until this fix, so a --split communities run
-    forced through this path silently lost all 3 the moment a
+    dispatcher, so it forwards dcqo_backend, engine and dcqo_method;
+    without them a --split communities run would lose all 3 the moment a
     community exceeded the qubit budget."""
     captured = {}
 

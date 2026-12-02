@@ -219,7 +219,7 @@ def main():
     if args.list or not args.campaign:
         for name, fn in CAMPAIGNS.items():
             doc = (fn.__doc__ or "").strip().split("\n")[0]
-            print(f"  {name}")
+            print(f"  {name}: {doc}")
         return
 
     names = list(CAMPAIGNS) if args.campaign.upper() == "ALL" else [args.campaign]

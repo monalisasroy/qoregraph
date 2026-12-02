@@ -1,8 +1,6 @@
 """Cross-checks for warm-started QAOA (qoregraph.solvers.warm_start_qaoa_solver).
 
-Previously untested (checked directly: no test file, and no other test
-file references this module even indirectly), a real gap this file
-closes. Every claim in the module's own docstrings is checked here
+Every claim in the module's own docstrings is checked here
 against an independent computation, not only exercised for coverage:
 the LP relaxation is a real upper bound on the weighted
 independent-set optimum (LP duality, checked against the exact
@@ -118,7 +116,7 @@ def test_warm_start_state_fractional_c_gives_the_correct_marginal_probability():
         assert marginal == pytest.approx(expected, abs=1e-9)
 
 
-# --- zero angles reproduce the raw warm state exactly (the fact the fix relies on) ---
+# --- zero angles reproduce the raw warm state exactly ---
 
 
 def test_zero_angles_reproduce_the_raw_warm_state_exactly():

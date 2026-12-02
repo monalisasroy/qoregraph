@@ -1,0 +1,23 @@
+# Checks run on every commit. Install once per clone with
+#     python3 -m pip install pre-commit
+#     pre-commit install
+# and run them on the whole tree with
+#     pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=12000"]
+      - id: end-of-file-fixer
+        exclude: ^problems/
+      - id: trailing-whitespace
+        exclude: ^problems/
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check

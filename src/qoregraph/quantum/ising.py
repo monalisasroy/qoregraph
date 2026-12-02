@@ -54,8 +54,7 @@ def qubo_to_ising(qubo) -> IsingModel:
 
     qubo.offset, when the object carries one (coverage.CoverageObjective
     does; reformulate.QUBO does too, defaulted to 0.0 by every route
-    this package builds so far, so this fix changes nothing for them;
-    maxcut.CutObjective carries none at all), is added into the
+    this package builds; maxcut.CutObjective carries none), is added into the
     computed offset directly: it is a constant shift under the same
     x_i = (1 - z_i) / 2 substitution as every other term, unrelated to
     z, and getattr's 0.0 default makes it a no-op for any QUBO-shaped

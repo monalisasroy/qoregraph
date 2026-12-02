@@ -73,7 +73,6 @@ import math
 from dataclasses import dataclass
 
 import networkx as nx
-import numpy as np
 
 D_ROTOR = 40.0          # m, Mosetti rotor diameter
 HUB_HEIGHT = 60.0        # m

@@ -43,7 +43,7 @@ dependencies = [
     "networkx>=3.2",
     "matplotlib>=3.8",
     "dwave-samplers>=1.4.0",
-    "openjij>=0.9.0",
+    "openjij>=0.13.0",
     "qiskit>=1.0",
     "qiskit-aer>=0.14",
     "jax>=0.4",
@@ -64,3 +64,18 @@ qoregraph = ["py.typed"]
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["qoregraph*"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["internal", "tools"]
+
+[tool.ruff.lint]
+# Pyflakes (F) and the pycodestyle error codes E4, E7 and E9.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# These files set the import path or test for an optional dependency before
+# importing, so some imports sit below the top of the file on purpose.
+"tests/*" = ["E402"]
+"scripts/*" = ["E402"]
+"src/tools/*" = ["E402"]

@@ -151,11 +151,8 @@ def test_missing_torch_raises_import_error_not_a_bare_call_success():
     (setting the entry to None forces the next "import torch" to raise
     ImportError) rather than physically uninstalling or hiding the
     real package, and restored immediately after so no other test in
-    the same process is affected. This is exactly the defect run.py's
-    own _pi_gnn_decode wrapper was found to have in an earlier draft
-    (it wrapped the wrong statement, the import of pi_gnn_solve itself,
-    which always succeeds regardless of torch, rather than the call to
-    it, where the real ImportError occurs) before being fixed.
+    the same process is affected. The ImportError occurs in the call to pi_gnn_solve, not in its
+    import, which always succeeds regardless of torch.
     """
     import sys
 

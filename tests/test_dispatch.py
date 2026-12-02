@@ -158,7 +158,7 @@ def test_engine_reaches_adapt_solve_qubo_on_coverage(monkeypatch):
 def test_mps_bond_dimension_reaches_dcqo_solve_qubo(monkeypatch):
     """Regression: mps_bond_dimension is accepted by solve_independent_set
     but must actually be forwarded to the dcqo backend underneath it,
-    the same defect class as engine and dcqo_method before this fix."""
+    as engine and dcqo_method are."""
     captured = {}
 
     def fake_dcqo_solve_qubo(qubo, **kwargs):

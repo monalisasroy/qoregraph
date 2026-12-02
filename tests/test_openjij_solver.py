@@ -5,10 +5,8 @@ this module's own docstring names and this suite pins as a regression:
 openjij's underlying library sorts variable labels internally and
 raises TypeError on a mixed-type label set, which a reduced kernel
 carrying both plain integer vertices and reduce.py's own
-("__fold__", n) fold-vertex tuples produces routinely. The fix
-(relabelling to plain integers before building Q, and mapping back
-after) is checked here, beyond the diff
-alone.
+("__fold__", n) fold-vertex tuples produces routinely. The relabelling to plain integers before building Q,
+and back after, is checked here.
 """
 
 from __future__ import annotations
@@ -60,13 +58,11 @@ def test_openjij_sqa_trotter_default_was_measured_not_assumed():
 
 
 def test_raw_openjij_raises_on_mixed_type_labels_without_the_fix():
-    """Confirms the defect this module's docstring names is real, on the
-    underlying library directly, not on this module's own wrapper: a
+    """The underlying library itself raises on mixed-type labels: a
     graph.copy() built with 1 integer and 1 tuple vertex label,
     passed straight to openjij.SASampler.sample_qubo with no
-    relabelling, must raise. If a future openjij release fixes this
-    upstream, this test starts failing loudly rather than the fix
-    silently becoming unnecessary and undetected.
+    relabelling, must raise. If a future openjij release accepts such
+    labels, this test fails, and the relabelling can be reconsidered.
     """
     import openjij as oj
 

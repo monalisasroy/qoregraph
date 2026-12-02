@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import networkx as nx
 
-from qoregraph.graphs import edge_weight, is_independent_set, is_maximal_independent_set, node_weight
+from qoregraph.graphs import edge_weight, node_weight
 
 
 def repair_to_independent_set(graph: nx.Graph, candidate) -> frozenset:

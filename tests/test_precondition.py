@@ -126,12 +126,12 @@ def _brute_force_argmax_ising(model: IsingModel):
 @pytest.mark.parametrize("seed", range(15))
 def test_substitution_convention_recovers_z_opt_at_infinite_depth(seed):
     """The -0.5 factor on J' this module's docstring names, pinned as a
-    permanent regression test: substituted directly against the
+    regression test: substituted directly against the
     unscaled correlator, at the paper's own infinite-depth formula
     (Z^(inf) = I - z_opt z_opt^T), the maximiser of the substituted
-    model must be z_opt or its global sign-flip -z_opt. This is the
-    check that ruled out the unscaled convention (30/30 failures)
-    before the scaled 1 (0/30).
+    model must be z_opt or its global sign-flip -z_opt. The unscaled
+    convention fails this check on 30 of 30 instances, the scaled one
+    on 0 of 30.
     """
     n = 6
     g = nx.erdos_renyi_graph(n, 0.4, seed=seed)
@@ -220,4 +220,3 @@ def test_dupont_independent_set_preconditioner_does_not_crash_at_trivial_angles(
     assert is_independent_set(g, candidate)
     assert all(abs(v) < 1e-9 for v in correlations.values())
     assert all(abs(v) < 1e-9 for v in biases.values())
-

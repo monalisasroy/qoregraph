@@ -132,7 +132,7 @@ def gate_statevector(model: IsingModel, angles) -> np.ndarray:
     The cost unitary is still applied as 1 diagonal multiplication
     (exact, since every cost term is diagonal and no gate decomposition
     is needed to make it so); the mixer is applied 1 qubit at a time
-    through apply_single_qubit_gate, which is the part that 
+    through apply_single_qubit_gate, which is the part that
     exercises the local-gate machinery this route is named for.
     """
     n = model.n
@@ -403,12 +403,8 @@ def run_qaoa_sampled_aer(circuit, params, angles, shots: int, aer_method: str = 
 
     backend_options, when given, is passed straight through to
     AerSimulator's own constructor (for example
-    {"matrix_product_state_max_bond_dimension": chi_max}); a real gap
-    fixed in this function: an earlier version built an always-empty
-    backend_kwargs dict with no caller-facing way to fill it, so no
-    caller could ever control an MPS run's own bond dimension through
-    this function, silently running at Aer's own default regardless of
-    what a caller might have wanted. None (the default) reproduces
+    {"matrix_product_state_max_bond_dimension": chi_max}); this is how a caller sets an MPS run's
+    bond dimension. None (the default) reproduces
     every existing caller's behaviour exactly, since it is passed as no
     extra keyword arguments at all, not as an empty options dict Aer
     might treat differently.

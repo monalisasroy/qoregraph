@@ -156,9 +156,8 @@ def test_coverage_qubo_refuses_a_directed_or_multigraph():
 
 def test_coverage_qubo_offset_is_carried_through_qubo_to_ising():
     """coverage.CoverageObjective is the first QUBO builder in this
-    package to set a nonzero offset; quantum.ising.qubo_to_ising used
-    to ignore it entirely (since fixed), so this
-    checks the fix directly."""
+    package to set a nonzero offset; quantum.ising.qubo_to_ising must carry
+    it through, which this checks directly."""
     import numpy as np
 
     graph = _weighted_graph(n=6)

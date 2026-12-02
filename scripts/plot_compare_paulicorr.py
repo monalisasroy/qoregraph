@@ -56,7 +56,10 @@ def main(argv=None):
                 vals = cells.get((inst, b, arm), [])
                 if vals:
                     q = statistics.quantiles(vals, n=4) if len(vals) > 1 else [vals[0]] * 3
-                    xs.append(b); ys.append(statistics.median(vals)); lo.append(ys[-1] - q[0]); hi.append(q[2] - ys[-1])
+                    xs.append(b)
+                    ys.append(statistics.median(vals))
+                    lo.append(ys[-1] - q[0])
+                    hi.append(q[2] - ys[-1])
                     lines.append(f"| {inst} | {b} | {arm} | {len(vals)} | {ys[-1]:.4f} | {q[2] - q[0]:.4f} | {statistics.median(times[(inst, b, arm)]):.1f} | {skipped.get((inst, b, arm), 0)} |")
                 elif skipped.get((inst, b, arm)):
                     lines.append(f"| {inst} | {b} | {arm} | 0 | | | | {skipped[(inst, b, arm)]} |")

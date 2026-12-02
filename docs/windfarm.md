@@ -56,6 +56,8 @@ The circuit solvers are limited to 16 sites by default (`--qubit-budget`), so a 
 | `openjij-sa` | 94.9 | 88.6 | 99.5 |
 | `greedy-weight` | 97.4 | 92.9 | 99.9 |
 
+These values were computed with openjij 0.13.0, the lowest version `pyproject.toml` accepts. The result of a stochastic solver for a given seed can change with the version of the library behind it. With openjij 0.12.1 in place of 0.13.0, `openjij-sa` gives a mean of 95.5, lowest 88.8 and highest 99.7, over the same ten seeds.
+
 On the whole farm, without splitting, `greedy`, `greedy-weight` and `highs` reach 7880.6 kW, and `openjij-sa` at seed 1 reaches 7827.1 kW. To repeat the split with another solver or seed:
 
 ```python

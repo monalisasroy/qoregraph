@@ -45,7 +45,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 import matplotlib.pyplot as plt
-from tools.plot_style import SOLVER_STYLE, draw_order, size_for_value, style_of
+from tools.plot_style import draw_order, size_for_value, style_of
 
 M3_CSV = str(pathlib.Path(__file__).resolve().parents[1] / "results" / "mosetti" / "m3_ladder.csv")
 FULL_CSV = str(pathlib.Path(__file__).resolve().parents[1] / "results" / "mosetti" / "classical_full_graph.csv")

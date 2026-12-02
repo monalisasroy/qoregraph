@@ -22,7 +22,7 @@ plain integer vertex labels and reduce.py's own ("__fold__", n) fold-
 vertex tuples was sampled without error, unlike qoregraph.solvers.
 openjij_solver, whose underlying library sorts labels internally and
 raises on a mixed-type label set; see that module's own docstring for
-the fix this module did not need).
+the relabelling it does).
 
 The sign convention: dwave-samplers, like the wider D-Wave Ocean SDK,
 minimises sum_{i,j} Q[i,j] x_i x_j, while every qoregraph QUBO-shaped
@@ -68,12 +68,8 @@ def dwave_tabu_solve(
     random start, internally to the sampler); the best (highest
     qubo.evaluate) among them is returned. timeout_ms bounds a single
     read's own search time (the underlying TabuSampler.sample's own
-    default, 20ms; an earlier draft of this function defaulted to
-    1000ms, 50 times more generous than the library's own choice, which
-    measured as a 20-second call for a 20-read, 12-vertex instance
-    where 20ms measured under half a second for the same instance and
-    reached the same value, so the smaller default was adopted, not
-    merely accepted). Per the library's own documentation, a run that
+    default, 20ms; on a 20-read, 12-vertex instance 1000ms took 20 seconds
+    where 20ms took under half a second and reached the same value). Per the library's own documentation, a run that
     hits its timeout (rather than converging or exhausting num_restarts
     first) is not guaranteed bit-for-bit reproducible under a fixed
     seed, because the clock, not the seed alone, decides when the

@@ -16,7 +16,6 @@ import networkx as nx
 import numpy as np
 import pytest
 
-from qoregraph.graphs import cut_value
 from qoregraph.solvers.maxcut import CutObjective, maxcut_qubo
 from qoregraph.preconditioning.patch import (
     boundary_conditioned_qubo,
@@ -116,15 +115,12 @@ def test_greedy_modularity_patches_partition_the_vertex_set():
 
 
 def test_greedy_modularity_patches_handles_a_real_reduced_kernel():
-    """Regression test: a kernel from reduce.py can legitimately mix
-    plain integer vertices with synthetic ("__fold__", n) tuple
-    vertices, and networkx's greedy-modularity implementation raises
-    TypeError on that mix (its priority queue's tie-break compares
-    labels directly). Found by running the actual CLI precondition/
-    patch commands on a real instance, not by any test in this file,
-    since every other test here builds its patches directly from an
-    unreduced synthetic or karate-club graph, never from reduce.py's
-    own output."""
+    """A kernel from reduce.py can mix plain integer vertices with synthetic
+    ("__fold__", n) tuple vertices, and networkx's greedy-modularity
+    implementation raises TypeError on that mix (its priority queue's
+    tie-break compares labels directly). Every other test here builds its
+    patches from an unreduced graph, so this one uses reduce.py's own
+    output."""
     from qoregraph.reduction.reduce import reduce_independent_set
 
     g = nx.erdos_renyi_graph(30, 0.15, seed=0)
@@ -207,13 +203,9 @@ def test_improve_by_patches_is_reproducible():
 
 
 def test_improve_by_patches_skips_an_oversized_patch_rather_than_crashing():
-    """Regression test: a patch larger than MAX_STATEVECTOR_N used to
-    propagate the exact-simulation guard's ValueError all the way up
-    through the CLI as a raw traceback (found while building
-    docs/usage.md and running patch on qoblib_c125_9, whose
-    greedy-modularity decomposition produces a community above the
-    cap). An oversized patch is now treated as a rejected proposal:
-    skipped, left unchanged, not fatal to the rest of the sweep."""
+    """A patch larger than MAX_STATEVECTOR_N (qoblib_c125_9's greedy-modularity
+    decomposition produces one) is treated as a rejected proposal:
+    skipped, left unchanged, and not fatal to the rest of the sweep."""
     from qoregraph.quantum.qaoa import MAX_STATEVECTOR_N
 
     g = nx.erdos_renyi_graph(MAX_STATEVECTOR_N + 5, 0.5, seed=1)

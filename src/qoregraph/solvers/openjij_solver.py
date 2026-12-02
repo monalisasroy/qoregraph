@@ -20,9 +20,8 @@ openjij's own underlying library sorts variable labels internally
 during model construction and raises TypeError the moment 2 labels of
 different types (a plain integer vertex beside 1 of reduce.py's own
 ("__fold__", n) fold-vertex tuples) are compared, which a reduced
-kernel can legitimately carry. Checked: sampling
-a QUBO with 1 integer and 1 tuple label reproduced this exactly. The
-fix relabels every vertex to a plain integer index before building Q,
+kernel can legitimately carry. Sampling a QUBO with
+1 integer and 1 tuple label raises it. The solver therefore relabels every vertex to a plain integer index before building Q,
 and maps the sampler's own result back to the original labels
 afterwards, a bijection that changes no answer, only how it is passed
 to and read back from the sampler.

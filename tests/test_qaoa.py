@@ -349,7 +349,6 @@ def test_single_qubit_gate_leaves_the_other_qubits_alone():
 # already-verified numpy reference, not asserted on its own. ---
 
 from qoregraph.quantum.qaoa import (
-    MAX_STATEVECTOR_N,
     build_qaoa_circuit,
     run_qaoa_sampled_aer,
     run_qaoa_statevector_aer,
@@ -413,10 +412,8 @@ def test_build_qaoa_circuit_gives_a_fresh_parameter_vector_each_call():
 
 
 def test_run_qaoa_statevector_aer_refuses_above_max_statevector_n():
-    """A real regression class, checked directly here the same way
-    quantum/dcqo.py's own equivalent function was found to need it:
-    building an Aer circuit bypasses this module's own _guard_n unless
-    the Aer execution function checks explicitly."""
+    """Building an Aer circuit bypasses this module's own _guard_n, so the
+    Aer execution function checks the size explicitly."""
     n = MAX_STATEVECTOR_N + 3
     graph = nx.erdos_renyi_graph(n, 0.05, seed=1)
     model = qubo_to_ising(maxcut_qubo(graph))

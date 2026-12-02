@@ -74,11 +74,8 @@ def test_engine_refuses_an_unknown_value():
 
 
 def test_engine_aer_with_training_layerwise_now_works():
-    """quantum/layerwise.py gained train_angles_layerwise_aer a later
-    turn; this combination used to be refused outright (an earlier
-    version of this test pinned exactly that), and now runs and
-    returns a feasible candidate, the capability this test now checks
-    rather than the old refusal."""
+    """engine="aer" with layerwise training runs through
+    train_angles_layerwise_aer and returns a feasible candidate."""
     graph = _weighted_graph(n=6, seed=3)
     qubo = penalty_qubo(graph)
     result = qaoa_solve_qubo(qubo, p=2, seed=3, max_evaluations=40, engine="aer", training="layerwise")

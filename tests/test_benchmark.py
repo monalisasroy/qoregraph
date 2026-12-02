@@ -22,7 +22,6 @@ from qoregraph.reduction.reformulate import penalty_qubo
 
 
 def test_comparison_runs_both_conditions_to_feasible_answers():
-    from qoregraph.graphs import is_independent_set
 
     g = nx.erdos_renyi_graph(10, 0.3, seed=1)
     result = compare_preconditioned_vs_baseline(g, penalty_qubo, "test", seed=1)

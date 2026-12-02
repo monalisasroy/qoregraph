@@ -128,9 +128,9 @@ def test_family_committed_is_refused_with_the_reason_stated():
 
 
 def test_family_unknown_name_is_refused_cleanly():
-    """A real gap caught while building this flag: family_spec's own
-    ValueError propagated as a raw traceback, not the clean SystemExit
-    every other error path here gives; checked directly."""
+    """An unknown family name ends in a SystemExit with a one-line message,
+    as every other error path here does, not in family_spec's raw
+    ValueError traceback."""
     result = _run(["solve-direct", "--family", "not-a-real-family", "--n", "12"])
     assert result.returncode != 0
     assert "Traceback" not in result.stderr
@@ -296,12 +296,10 @@ def test_benchmark_command_prints_table(tmp_path):
 
 
 def test_benchmark_command_writes_figures(tmp_path):
-    """Regression test: plot_utils.plot_fraction_removed and
-    plot_kernel_size existed and were unit-tested directly, but nothing
-    in run.py ever called them, so a real benchmark run produced no
-    figure. benchmark now writes both from the same results the table
-    is built from; this pins that the files exist, are non-empty, and
-    are real PNGs, not that a directory was merely created for them."""
+    """benchmark writes the figures of plot_utils.plot_fraction_removed and
+    plot_kernel_size from the same results the table is built from; this
+    pins that the files exist, are non-empty, and are real PNGs, not that a
+    directory was merely created for them."""
     _write_instance(tmp_path, "a", 'problem = "maxis"\ngenerator = "erdos_renyi"\nn = 10\np = 0.3\nseed = 1\n')
     _write_instance(tmp_path, "b", 'problem = "maxis"\ngenerator = "erdos_renyi"\nn = 10\np = 0.3\nseed = 2\n')
     outdir = tmp_path / "results"
@@ -364,11 +362,9 @@ def test_precondition_command(tmp_path):
 def test_committed_small_kernel_maxis_instance_actually_precondition_and_patches():
     """Pinned because docs/usage.md and the README both name this exact
     committed instance as the 1 that demonstrates precondition and patch
-    running rather than hitting the exact-simulation cap; a
-    first version of both documents used er_sparse_maxis for this,
-    which was wrong (n_after_reduction 45, above the cap), caught only by
-    running the documented command against a fresh clone.
-    This test is what keeps that claim going forward."""
+    running rather than hitting the exact-simulation cap; er_sparse_maxis would not
+    do (n_after_reduction 45, above the cap). This test keeps that claim
+    true."""
     result = _run(["precondition", "--instance", "small_kernel_maxis", "--p", "2"])
     assert result.returncode == 0
     assert "preconditioning_wins=" in result.stdout
@@ -387,11 +383,10 @@ def test_precondition_declines_maxcut(tmp_path):
 
 
 def test_precondition_reports_a_clear_message_on_an_oversized_kernel(tmp_path):
-    """Regression test: found while building docs/usage.md by 
-    running precondition on er_sparse_mwis (n_after_reduction 28). CVaR training
-    needs an exact statevector over the whole kernel and has no
-    light-cone fallback, unlike the correlator routes; this used to
-    surface as a raw traceback through the CLI instead of a message.
+    """precondition on a kernel above the statevector cap (er_sparse_mwis
+    has n_after_reduction 28) ends in a clear message, not a raw traceback:
+    CVaR training needs an exact statevector over the whole kernel and has
+    no light-cone fallback, unlike the correlator routes.
     n=40, p=0.3 reliably resists reduction entirely (n_after_reduction=40),
     verified directly, so this deterministically exercises the guard."""
     _write_instance(
@@ -427,12 +422,9 @@ def test_patch_command_on_a_real_reduced_kernel_with_fold_vertices(tmp_path):
 
 
 def test_patch_command_skips_an_oversized_community_rather_than_crashing():
-    """Regression test: found the same way as the precondition guard, by
-    running patch on the committed qoblib_c125_9 instance
+    """patch on the committed qoblib_c125_9 instance
     (n_after_reduction 125, unreduced), whose greedy-modularity decomposition
-    produces at least 1 community above MAX_STATEVECTOR_N. Used to
-    crash the whole command with a raw traceback from deep inside
-    qaoa.py; now skips the oversized community and still reports a
+    produces at least 1 community above MAX_STATEVECTOR_N, skips the oversized community and still reports a
     result from whichever communities fit."""
     result = _run(["patch", "--instance", "qoblib_c125_9", "--decomposition", "greedy-modularity"])
     assert result.returncode == 0

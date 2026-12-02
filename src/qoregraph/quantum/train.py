@@ -51,11 +51,8 @@ def _all_bitstring_values(model: IsingModel, qubo) -> np.ndarray:
 
     The bit convention is the module's own: bit i of b set means z_i =
     -1 means x_i = 1 means vertex i chosen, the same reading
-    qaoa_solver.py decodes with and cost_unitary_diagonal encodes. An
-    earlier version read the complement (chosen when the bit was clear),
-    which assigned every basis state its bit-complement's objective;
-    tests/test_train.py pins this table equal to the cost diagonal's own
-    energies so the 2 conventions cannot drift apart again.
+    qaoa_solver.py decodes with and cost_unitary_diagonal encodes. tests/test_train.py pins this table equal to the cost diagonal's own
+    energies, so the 2 conventions cannot drift apart.
     """
     n = model.n
     values = np.empty(2**n)

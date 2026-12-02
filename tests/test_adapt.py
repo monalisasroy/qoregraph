@@ -197,14 +197,11 @@ def test_aer_round_limit_below_one_is_refused():
         adapt_qaoa_aer(_model(), max_rounds=0)
 
 
-# --- a fixed bug: adapt_qaoa's and
-# adapt_qaoa_aer's own docstrings claimed a statevector guard applied,
-# but neither function called it, so a large n produced an
-# uncatchable process crash (a SIGKILL from the OOM allocation, not a
-# raiseable exception) rather than the clean ValueError every other
-# quantum-circuit backend in this package gives. Checked directly that
-# the fix holds at the boundary and does not disturb the n = 0 special
-# case or ordinary-size runs, not only that the crash stopped. ---
+# --- the statevector guard: adapt_qaoa and adapt_qaoa_aer refuse an n
+# above the cap with a ValueError, as every other quantum-circuit backend
+# in this package does, since without the guard a large n ends in an
+# out-of-memory kill rather than an exception. Checked at the boundary,
+# at n = 0 and at ordinary sizes. ---
 
 
 def test_adapt_qaoa_refuses_above_the_statevector_cap():
@@ -231,9 +228,7 @@ def test_adapt_qaoa_still_works_exactly_at_the_cap():
 
 
 def test_adapt_qaoa_n_zero_is_still_unaffected_by_the_guard():
-    """The n = 0 special case returns before the guard is reached; a
-    real ordering question this fix had to get right, checked
-    directly."""
+    """The n = 0 special case returns before the guard is reached."""
     graph = nx.Graph()
     model = qubo_to_ising(penalty_qubo(graph))
     result = adapt_qaoa(model, max_rounds=1)

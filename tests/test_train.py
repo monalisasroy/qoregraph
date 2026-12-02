@@ -186,7 +186,7 @@ def test_sampled_aggregation_is_cheaper_than_exact_aggregation():
     inverted), which is consistent with benchmark.py's finding that state
     construction is the dominant cost for both."""
 
-    from qoregraph.quantum.train import _all_bitstring_values, sampled_cvar
+    from qoregraph.quantum.train import _all_bitstring_values
 
     g = nx.erdos_renyi_graph(16, 0.3, seed=1)
     qubo = penalty_qubo(g)
@@ -198,13 +198,11 @@ def test_sampled_aggregation_is_cheaper_than_exact_aggregation():
     values = _all_bitstring_values(model, qubo)
 
     # The claim is about how much work each route does, so the assertion
-    # counts the elements each one sorts rather than timing them. A
-    # previous version timed both, and the 2 operations run in about
-    # 1.5 milliseconds each at this size, close enough that scheduler
-    # noise on a loaded machine inverts the comparison: it passed 8 of 8
-    # runs in isolation and failed once inside the full suite. A
-    # millisecond wall-clock comparison cannot defend an asymptotic
-    # claim, and asserting on it turns a true statement into a flaky test.
+    # counts the elements each one sorts rather than timing them. The 2
+    # operations take about 1.5 milliseconds each at this size, close
+    # enough that scheduler noise on a loaded machine can invert a timing
+    # comparison, so a millisecond wall-clock comparison cannot defend the
+    # asymptotic claim.
     draws = 200
     exact_sorted_elements = len(values)  # argsort over every bitstring
     sampled_sorted_elements = draws  # sort over the drawn sample only
@@ -254,11 +252,10 @@ def test_bitstring_value_table_matches_the_cost_diagonal_convention(seed):
     """_all_bitstring_values(b) must be the objective of the bitstring the
     circuit's own cost diagonal assigns to basis state b, in the module's
     1 bit convention (bit i set means x_i = 1 means vertex chosen), the
-    same reading qaoa_solver.py decodes with. An earlier version read the
-    complement, assigning every basis state its bit-complement's
-    objective, so the CVaR being trained was that of the complemented
-    decode; this test pins the 2 conventions together so they cannot
-    drift apart again."""
+    same reading qaoa_solver.py decodes with. Reading the complement would
+    assign every basis state its bit-complement's objective and train the
+    CVaR of the complemented decode; this test pins the 2 conventions
+    together so they cannot drift apart."""
     from qoregraph.quantum.qaoa import _basis_spins
     from qoregraph.quantum.train import _all_bitstring_values
 

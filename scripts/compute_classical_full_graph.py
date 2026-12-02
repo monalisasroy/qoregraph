@@ -23,7 +23,6 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
-from qoregraph.graphs import is_independent_set
 from qoregraph.problems.instances import load_problem
 from qoregraph.reduction.reformulate import penalty_qubo
 from qoregraph.reduction.repair import repair_to_independent_set

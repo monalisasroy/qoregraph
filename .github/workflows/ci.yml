@@ -25,10 +25,8 @@ jobs:
 
   test-with-optional-extras:
     # The job above installs the required dependencies only, so the
-    # pi-gnn and qaoa-mps suites skip themselves there and the badge
-    # would otherwise certify a subset of the suite. This job installs
-    # both optional extras on one version, so every test that exists
-    # runs somewhere in the matrix.
+    # pi-gnn and qaoa-mps suites skip themselves there. This job installs
+    # both optional extras on one version, so every test runs somewhere.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,3 +37,15 @@ jobs:
         run: python -m pip install -e ".[dev,gnn,tn]"
       - name: Run the test suite with no suite skipped
         run: python -m pytest tests -q -rs
+
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the checks in .pre-commit-config.yaml on every file
+        run: |
+          python -m pip install pre-commit
+          pre-commit run --all-files --show-diff-on-failure

@@ -6,7 +6,6 @@ engine, never trusted from the derivation alone.
 
 from __future__ import annotations
 
-import itertools
 
 import networkx as nx
 import pytest

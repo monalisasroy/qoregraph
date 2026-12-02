@@ -95,7 +95,6 @@ def test_a_zero_evaluation_budget_is_refused():
 
 from qoregraph.quantum.layerwise import train_angles_layerwise_aer
 from qoregraph.quantum.qaoa import build_qaoa_circuit
-from qoregraph.quantum.train import exact_cvar_aer
 
 
 def test_layerwise_routes_respect_their_bounds_on_any_machine():

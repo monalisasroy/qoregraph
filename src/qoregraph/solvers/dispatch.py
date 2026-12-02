@@ -112,8 +112,7 @@ def _pi_gnn_decode(graph: nx.Graph, qubo, seed: int) -> frozenset:
     own body, specifically so importing this module does not require
     torch at all; only calling this function does. Wrapping the plain
     import line instead would never catch anything, since that import
-    succeeds whether torch is present or not, a real defect caught in an
-    earlier draft before being fixed here.
+    succeeds whether torch is present or not.
     """
     from qoregraph.solvers.gnn_baseline import pi_gnn_solve
 

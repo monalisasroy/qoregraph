@@ -97,7 +97,7 @@ from dataclasses import dataclass, field
 
 import networkx as nx
 
-from qoregraph.graphs import coverage_value, edge_weight, validate_nonnegative_weights, validate_simple_undirected
+from qoregraph.graphs import edge_weight, validate_nonnegative_weights, validate_simple_undirected
 
 
 @dataclass

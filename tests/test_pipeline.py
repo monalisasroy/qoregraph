@@ -296,7 +296,7 @@ def test_solve_with_budget_gives_the_true_optimum_via_highs():
     enough to brute force."""
     from itertools import combinations
 
-    from qoregraph.graphs import is_independent_set, total_node_weight
+    from qoregraph.graphs import is_independent_set
 
     g = nx.erdos_renyi_graph(10, 0.35, seed=5)
     for v in g:

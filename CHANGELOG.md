@@ -16,3 +16,4 @@ Each release lists what changed for a user of the package. Versions follow seman
 - Two solvers on the menu: `brute-force`, exhaustive search over every set of sites (up to 22), for every problem type; and `qaoa-warm`, QAOA started from the LP relaxation of the independent-set problem.
 - `docs/windfarm.md`: the wake models, the spacing rule, the mapping of a layout to an independent set, the approximation it rests on, and the committed sites, with references.
 - A walkthrough notebook on a wind-farm site: reduction, every solver on the menu on one farm, and an IEA37 site.
+- Checks before every commit with pre-commit (`.pre-commit-config.yaml`): YAML and TOML validity, merge markers, private keys, file size, line endings, and ruff.

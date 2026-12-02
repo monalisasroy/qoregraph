@@ -29,7 +29,6 @@ from qoregraph.reporting.palette import (
     COLOUR_TEXT,
     COLOUR_UNREDUCED,
 )
-from qoregraph.pipeline import RunResult
 
 
 def _dark_axes(ax):

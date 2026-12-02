@@ -59,7 +59,6 @@ from scipy.optimize import minimize
 
 from qoregraph.quantum.ising import IsingModel
 from qoregraph.quantum.qaoa import (
-    MAX_STATEVECTOR_N,
     apply_diagonal,
     apply_single_qubit_gate,
     cost_unitary_diagonal,

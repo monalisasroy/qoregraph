@@ -64,7 +64,7 @@ Subcommands:
               engine.
  check Validate a proposed solution against 1 instance's problem.
  precondition
-              Reduce to the kernel, then run the 
+              Reduce to the kernel, then run the
               preconditioned-versus-un-preconditioned annealing
               comparison (qoregraph.preconditioning.benchmark) on it, reporting both
               conditions' value and total time. As documented in
@@ -343,7 +343,7 @@ from qoregraph.preconditioning.patch import (
     patch_coverage,
     patch_efficiency,
 )
-from qoregraph.pipeline import run_instance, solve
+from qoregraph.pipeline import run_instance
 from qoregraph.reporting.figures import (
     plot_kernel_size,
     plot_matrix_stage_time,
